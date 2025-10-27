@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>방체크 - 자취방 체크리스트</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏠 방체크</h1>
+            <p class="subtitle">자취방 체크리스트</p>
+        </header>
+
+        <main>
+            <!-- 방 목록 섹션 -->
+            <section class="room-list-section">
+                <div class="section-header">
+                    <h2>내 방 목록</h2>
+                    <div class="header-buttons">
+                        <button id="exportPdfBtn" class="btn btn-secondary">📄 PDF 내보내기</button>
+                        <button id="exportExcelBtn" class="btn btn-secondary">📊 Excel 내보내기</button>
+                        <button id="addRoomBtn" class="btn btn-primary">+ 방 추가</button>
+                    </div>
+                </div>
+                <div id="roomList" class="room-list">
+                    <!-- 방 카드들이 여기에 동적으로 추가됩니다 -->
+                </div>
+            </section>
+
+            <!-- 방 상세 정보 섹션 -->
+            <section id="roomDetailSection" class="room-detail-section hidden">
+                <div class="section-header">
+                    <button id="backToListBtn" class="btn btn-secondary">← 목록으로</button>
+                    <div class="header-buttons">
+                        <button id="exportCurrentPdfBtn" class="btn btn-secondary">📄 PDF 내보내기</button>
+                        <button id="deleteRoomBtn" class="btn btn-danger">삭제</button>
+                    </div>
+                </div>
+
+                <div class="room-detail">
+                    <!-- 기본 정보 -->
+                    <div class="info-card">
+                        <h3>기본 정보</h3>
+                        <div class="form-group">
+                            <label>방 이름</label>
+                            <input type="text" id="roomName" placeholder="예: OO아파트 101동 202호">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>보증금 (만원)</label>
+                                <input type="number" id="deposit" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label>월세 (만원)</label>
+                                <input type="number" id="monthlyRent" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label>관리비 (만원)</label>
+                                <input type="number" id="maintenanceFee" placeholder="0">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>부동산</label>
+                            <input type="text" id="realEstate" placeholder="부동산 이름 및 연락처">
+                        </div>
+                        <div class="form-group">
+                            <label>메모</label>
+                            <textarea id="memo" rows="3" placeholder="추가 메모사항을 입력하세요"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 사진 섹션 -->
+                    <div class="info-card">
+                        <h3>방 사진</h3>
+                        <input type="file" id="photoInput" accept="image/*" multiple style="display: none;">
+                        <button id="addPhotoBtn" class="btn btn-secondary">📷 사진 추가</button>
+                        <div id="photoGallery" class="photo-gallery">
+                            <!-- 사진들이 여기에 표시됩니다 -->
+                        </div>
+                    </div>
+
+                    <!-- 체크리스트 -->
+                    <div class="info-card">
+                        <h3>체크리스트</h3>
+                        <div id="checklistContainer" class="checklist-container">
+                            <!-- 체크리스트 항목들이 여기에 표시됩니다 -->
+                        </div>
+                    </div>
+
+                    <button id="saveRoomBtn" class="btn btn-primary btn-large">저장</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+</body>
+</html>

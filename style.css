@@ -1,0 +1,466 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f0f0;
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    background: white;
+    padding: 30px;
+    margin-bottom: 20px;
+    border: 1px solid #d4d4d4;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+    color: #217346;
+    font-weight: 600;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #666;
+}
+
+main {
+    background: white;
+    border: 1px solid #d4d4d4;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    background: #f8f8f8;
+    border-bottom: 2px solid #217346;
+}
+
+.section-header h2 {
+    font-size: 1.5rem;
+    color: #333;
+    font-weight: 600;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* 버튼 스타일 - 엑셀 스타일 */
+.btn {
+    padding: 8px 16px;
+    border: 1px solid #bebebe;
+    background: white;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    color: #333;
+}
+
+.btn:hover {
+    background: #f0f0f0;
+    border-color: #217346;
+}
+
+.btn-primary {
+    background: #217346;
+    color: white;
+    border-color: #217346;
+}
+
+.btn-primary:hover {
+    background: #1a5c37;
+    border-color: #1a5c37;
+}
+
+.btn-secondary {
+    background: white;
+    color: #333;
+}
+
+.btn-danger {
+    background: #c5201d;
+    color: white;
+    border-color: #c5201d;
+}
+
+.btn-danger:hover {
+    background: #a41714;
+    border-color: #a41714;
+}
+
+.btn-large {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    margin-top: 20px;
+}
+
+/* 방 목록 - 테이블 스타일 */
+.room-list {
+    display: grid;
+    gap: 0;
+    padding: 24px;
+}
+
+.room-table-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 20px;
+    padding: 12px 20px;
+    background: #217346;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid #217346;
+}
+
+.room-table-header div:last-child {
+    text-align: right;
+}
+
+.room-card {
+    background: white;
+    border: 1px solid #d4d4d4;
+    border-top: none;
+    padding: 14px 20px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+}
+
+.room-card:last-child {
+    border-bottom: 1px solid #d4d4d4;
+}
+
+.room-card:hover {
+    background: #f0f0f0;
+}
+
+.room-card .room-name {
+    font-size: 1rem;
+    color: #217346;
+    font-weight: 600;
+}
+
+.room-card .price-info {
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.room-card .check-status {
+    font-size: 0.9rem;
+    color: #666;
+    text-align: right;
+}
+
+/* 방 상세 정보 */
+.room-detail-section {
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.room-detail {
+    padding: 24px;
+}
+
+.info-card {
+    background: #fafafa;
+    border: 1px solid #d4d4d4;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.info-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+    color: #217346;
+    font-weight: 600;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #217346;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #bebebe;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #217346;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+/* 사진 갤러리 - 그리드 스타일 */
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.photo-item {
+    position: relative;
+    padding-top: 100%;
+    border: 1px solid #d4d4d4;
+    overflow: hidden;
+    background: #f8f8f8;
+}
+
+.photo-item img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-item .delete-photo {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: #c5201d;
+    color: white;
+    border: none;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.photo-item .delete-photo:hover {
+    background: #a41714;
+}
+
+/* 체크리스트 - 테이블 스타일 */
+.checklist-container {
+    display: grid;
+    gap: 16px;
+}
+
+.checklist-category {
+    margin-bottom: 16px;
+    border: 1px solid #d4d4d4;
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: #f8f8f8;
+    border-bottom: 1px solid #d4d4d4;
+}
+
+.checklist-category h4 {
+    font-size: 1rem;
+    color: #217346;
+    margin: 0;
+    font-weight: 600;
+}
+
+.btn-add-item {
+    padding: 4px 12px;
+    background: #217346;
+    color: white;
+    border: 1px solid #217346;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.btn-add-item:hover {
+    background: #1a5c37;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    background: white;
+    border-bottom: 1px solid #e8e8e8;
+    transition: background 0.1s ease;
+}
+
+.checklist-item:last-child {
+    border-bottom: none;
+}
+
+.checklist-item:hover {
+    background: #f8f8f8;
+}
+
+.checklist-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+    cursor: pointer;
+    accent-color: #217346;
+}
+
+.checklist-item label {
+    flex: 1;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.btn-delete-item {
+    background: #c5201d;
+    color: white;
+    border: none;
+    width: 22px;
+    height: 22px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    margin-left: 8px;
+    line-height: 1;
+    font-weight: bold;
+}
+
+.btn-delete-item:hover {
+    background: #a41714;
+}
+
+/* 유틸리티 */
+.hidden {
+    display: none !important;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+}
+
+.empty-state p {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    color: #666;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .section-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    .header-buttons {
+        flex-wrap: wrap;
+    }
+
+    .header-buttons .btn {
+        flex: 1;
+        min-width: 120px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .room-table-header {
+        display: none;
+    }
+
+    .room-card {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .room-card:first-of-type {
+        border-top: 2px solid #217346;
+    }
+
+    .room-card .check-status {
+        text-align: left;
+    }
+
+    main {
+        border: none;
+    }
+
+    .room-detail {
+        padding: 16px;
+    }
+}
+
+/* 인쇄 스타일 */
+@media print {
+    body {
+        background: white;
+    }
+
+    .btn, .btn-add-item, .btn-delete-item {
+        display: none !important;
+    }
+}
